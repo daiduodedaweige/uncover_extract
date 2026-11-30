@@ -1,25 +1,21 @@
+# Local coverage inputs.
 *.vdb
 rtl
+
+# Python caches, local environments, and build artifacts.
 __pycache__/
 *.py[cod]
 *.egg-info/
 build/
 dist/
-.uncover-work-*/
-
-/results/
-/result_analyse_UC-*/
-/out/
 /.venv/
 /.pytest_cache/
 
-/validation/**/*-scratch/
-/validation/**/*.sqlite
-/validation/**/*.sqlite-*
+# Extraction workspaces and generated extraction/analysis outputs.
+.uncover-work-*/
+/out/
+/validation/
 
-# Repeated benchmark outputs; keep benchmark.json and representative results.
-/validation/**/*-[0-9]*-baseline/
-/validation/**/*-[0-9]*-optimized/
-/validation/**/*-[0-9]*-baseline.log
-/validation/**/*-[0-9]*-optimized.log
-/validation
+# Legacy output locations.
+/results/
+/result_analyse_UC-*/
