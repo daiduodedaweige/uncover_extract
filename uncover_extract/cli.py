@@ -16,11 +16,18 @@ from . import __version__
 from .common import METRICS, ToolError, require, write_json
 
 
+def default_output():
+    cwd = Path.cwd().resolve()
+    root = next((p for p in (cwd, *cwd.parents) if (p / ".git").exists()), cwd)
+    return root / "out" / "extrace_result" / "coverage-instances"
+
+
 def parser():
     p = argparse.ArgumentParser(description="Analyze each selected instance's coverage; retain native facts and report all uncovered points.")
     p.add_argument("--version", action="version", version=__version__)
     p.add_argument("--vdb", required=True, type=Path)
-    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--out", type=Path, default=default_output(),
+                   help="output directory (default: <project>/out/extrace_result/coverage-instances)")
     p.add_argument("--rtl-root", action="append", default=[], type=Path)
     p.add_argument("--path-map", action="append", default=[], nargs=2, metavar=("OLD_PREFIX", "NEW_PREFIX"))
     p.add_argument("--instance-root", action="append", default=[])

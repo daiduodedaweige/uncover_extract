@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from uncover_extract.cli import parser, configuration
 from uncover_extract.common import ToolError, descriptor, in_scope, location, state, walk_bins
@@ -161,6 +162,21 @@ class MappingTests(unittest.TestCase):
 
 
 class ConfigurationTests(unittest.TestCase):
+    def test_default_output_uses_invoking_project_and_explicit_output_wins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            nested = root / "nested"
+            nested.mkdir()
+            with patch("uncover_extract.cli.Path.cwd", return_value=nested):
+                args = parser().parse_args(["--vdb", "model.vdb"])
+                self.assertEqual(args.out, root / "out/extrace_result/coverage-instances")
+                args = parser().parse_args(["--vdb", "model.vdb", "--out", "custom"])
+                self.assertEqual(args.out, Path("custom"))
+            with patch("uncover_extract.cli.Path.cwd", return_value=root), patch("uncover_extract.cli.Path.exists", return_value=False):
+                self.assertEqual(parser().parse_args(["--vdb", "model.vdb"]).out,
+                                 root / "out/extrace_result/coverage-instances")
+
     def test_batch_bounds_and_input_overlap(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); vdb = root / "x.vdb"; (vdb / "snps/coverage/db").mkdir(parents=True)

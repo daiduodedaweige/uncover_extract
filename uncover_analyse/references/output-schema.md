@@ -1,6 +1,6 @@
 # 证据与报告格式
 
-唯一定位后目录固定为 `<项目根目录>/result_analyse_<规范UC编号>/`，标准四文件在该目录根部。根目录按照 `SKILL.md` 的规则确定，并由 `resolve.project_root` 返回。不得为无效/不存在编号创建目录，不自动改变原报告勾选。重复运行核对所属结果路径、database_id、test_scope_ref、实例、指标、完整 locator 和稳定目标 ID，匹配才允许归档。不同结果的相同编号在同一项目根下发生目录冲突时明确报错，不混用证据。
+唯一定位后目录固定为 `<项目根目录>/out/analyse_result/result_analyse_<规范UC编号>/`，标准四文件在该目录根部。根目录按照 `SKILL.md` 的规则确定，并由 `resolve.project_root` 返回。不得为无效/不存在编号创建目录，不自动改变原报告勾选。重复运行核对所属结果路径、database_id、test_scope_ref、实例、指标、完整 locator 和稳定目标 ID，匹配才允许归档。不同结果的相同编号在同一项目根下发生目录冲突时明确报错，不混用证据。
 
 - `manifest.json`：运行状态、run_id、UC、所属结果、项目根、输出目录、原报告记录、覆盖/测试/目标身份、后端、版本、配置、预算和全部产物清单。
 - `evidence.jsonl`：每个查询一条，包含 `evidence_id`、时间、operation、status、identity、data。失败、不支持和超时也记录。证据 ID 在每次运行内从 E0001 开始。
@@ -57,7 +57,7 @@
 
 ```bash
 python3 <skill>/scripts/analysis_report.py --result <结果> --uc UC-000123 \
-  --draft <项目根目录>/result_analyse_UC-000123/draft.json
+  --draft <项目根目录>/out/analyse_result/result_analyse_UC-000123/draft.json
 ```
 
 最终回复给出该点目录和 analysis.md 的链接，概述确认程度、关键未解决条件及下一步。发布失败时修正草稿后重试，保留已有证据。若无法继续分析，也按上述格式发布 failed/partial，避免只留下日志。
@@ -72,4 +72,4 @@ python3 <skill>/scripts/analysis_report.py --result <结果> --uc UC-000123 --re
 
 命令核对目标身份与证据引用，只更新 `analysis.md` 和 manifest 中的展示版本，不修改结构化结论、原报告勾选或查询证据。若旧数据中的文字本身冗长，应由 Codex 核对原证据后精简条件/发现/判断，并填写 `key_limitations`；保留完整 `unresolved`、`stop_reason` 和此前版本，不能以更新展示为由提升结论等级。
 
-旧版分析目录迁移到项目根后，使用 `--render-only` 更新正文中的相对链接。历史证据和日志里记录的绝对路径保留原样，在 manifest 中记录迁移前后位置，方便复核历史查询，不将历史路径改写成新的执行记录。
+旧版分析目录迁移到 `<项目根目录>/out/analyse_result/` 并更新当前结构化结果的路径引用后，使用 `--render-only` 更新正文中的相对链接。历史证据和日志里记录的绝对路径保留原样，在 manifest 中记录迁移前后位置，方便复核历史查询，不将历史路径改写成新的执行记录。

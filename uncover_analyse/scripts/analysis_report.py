@@ -136,7 +136,7 @@ def render_existing(point):
         for item in [analysis["conclusion"], *analysis.get("conditions", [])]:
             require(item.get("evidence_ids") and set(item["evidence_ids"]) <= ids, "已保存分析引用了不存在的证据")
         write_markdown(point, analysis, directory, manifest)
-        manifest.update(project_root=str(directory.parent), output_directory=str(directory))
+        manifest.update(project_root=point["project_root"], output_directory=str(directory))
         write_json(directory / "manifest.json", manifest)
     return {"status": analysis["status"], "report": str(directory / "analysis.md"), "operation": "render_only"}
 

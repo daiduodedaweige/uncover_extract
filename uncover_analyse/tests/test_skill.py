@@ -103,6 +103,7 @@ class SkillTests(unittest.TestCase):
             resolve(self.result, "UC-000001")
         self.assertFalse(list(self.root.glob("result_analyse_*")))
         self.assertFalse(list(self.result.glob("result_analyse_*")))
+        self.assertFalse((self.root / "out").exists())
 
     def test_four_goals_and_related_missing_are_not_guessed(self):
         points = [resolve(self.result, f"UC-{n:06d}") for n in (1, 3, 5, 7)]
@@ -133,7 +134,7 @@ class SkillTests(unittest.TestCase):
         a, b = resolve(self.result, "UC-000001"), resolve(other, "UC-000001")
         begin(a)
         record_query(a, "only_first_result", {"value": 1})
-        self.assertEqual(analysis_dir(a), self.root / "result_analyse_UC-000001")
+        self.assertEqual(analysis_dir(a), self.root / "out/analyse_result/result_analyse_UC-000001")
         self.assertEqual(analysis_dir(a), analysis_dir(b))
         evidence_before = (analysis_dir(a) / "evidence.jsonl").read_bytes()
         with self.assertRaises(ToolError):
@@ -149,19 +150,23 @@ class SkillTests(unittest.TestCase):
                    "--result", str(self.result), "--uc", "UC-000003"]
         completed = subprocess.run(command, cwd=self.result, capture_output=True, text=True, check=True)
         self.assertEqual(json.loads(completed.stdout)["operation"], "describe_coverage_goal")
-        self.assertEqual(analysis_dir(point).parent, self.root)
+        self.assertEqual(analysis_dir(point).parent, self.root / "out/analyse_result")
         self.assertFalse((self.result / "result_analyse_UC-000003").exists())
         manifest = read_json(analysis_dir(point) / "manifest.json")
         self.assertEqual(manifest["output_directory"], str(analysis_dir(point)))
+        self.assertEqual(manifest["project_root"], str(self.root))
 
     def test_old_output_location_requires_migration(self):
         point = resolve(self.result, "UC-000003")
-        legacy = self.result / "result_analyse_UC-000003"
-        legacy.mkdir();(legacy / "history.txt").write_text("keep existing evidence")
-        with self.assertRaises(ToolError):
-            begin(point)
-        self.assertEqual((legacy / "history.txt").read_text(), "keep existing evidence")
-        self.assertFalse(analysis_dir(point).exists())
+        for parent in (self.result, self.root):
+            with self.subTest(parent=parent):
+                legacy = parent / "result_analyse_UC-000003"
+                legacy.mkdir();(legacy / "history.txt").write_text("keep existing evidence")
+                with self.assertRaises(ToolError):
+                    begin(point)
+                self.assertEqual((legacy / "history.txt").read_text(), "keep existing evidence")
+                self.assertFalse((self.root / "out").exists())
+                shutil.rmtree(legacy)
 
     def test_external_results_use_invoking_repository_or_working_directory(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -185,7 +190,7 @@ class SkillTests(unittest.TestCase):
         a, b = resolve(self.result, "UC-000001"), resolve(other_result, "UC-000001")
         begin(a);begin(b)
         self.assertNotEqual(analysis_dir(a), analysis_dir(b))
-        self.assertEqual(analysis_dir(b).parent, other_root)
+        self.assertEqual(analysis_dir(b).parent, other_root / "out/analyse_result")
 
     def test_archives_identity_and_report_publication(self):
         point = resolve(self.result, "UC-000003")
@@ -255,6 +260,7 @@ class SkillTests(unittest.TestCase):
         self.assertEqual((directory / "analysis.json").read_bytes(), analysis_before)
         self.assertEqual((directory / "evidence.jsonl").read_bytes(), evidence_before)
         self.assertEqual(read_json(directory / "manifest.json")["run_id"], manifest_before["run_id"])
+        self.assertEqual(read_json(directory / "manifest.json")["project_root"], str(self.root))
         self.assertIn(failure["evidence_id"], saved["evidence_ids"])
 
     def test_render_only_rejects_target_mismatch_and_conclusion_upgrade(self):

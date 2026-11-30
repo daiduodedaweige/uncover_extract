@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stop this results/ directory's extraction tasks, then remove their outputs.
+# Stop this out/ directory's tool tasks, then remove all outputs.
 set -euo pipefail
 tool_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
@@ -15,12 +15,12 @@ import time
 
 parser = argparse.ArgumentParser(
     prog="clean.sh",
-    description="终止使用本工具 results/ 的提取任务及子进程，再清空 results/（含隐藏残留）。保留程序、validation/ 和安装包。",
+    description="终止写入本工具 out/ 的相关任务及子进程，再删除整个 out/（含分析、提取和隐藏残留）。",
 )
 parser.add_argument("--dry-run", action="store_true", help="只显示将终止的进程和清理范围，不发信号、不删除")
 args = parser.parse_args(sys.argv[2:])
 root = Path(sys.argv[1])
-target = root / "results"
+target = root / "out"
 
 
 def fail(message):
@@ -40,6 +40,24 @@ def option(tokens, name):
         if token.startswith(name + "="):
             value = token.split("=", 1)[1]
     return value
+
+
+def task_path(value, pid):
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        try:
+            path = Path(os.readlink(f"/proc/{pid}/cwd")) / path
+        except FileNotFoundError:
+            if not Path(f"/proc/{pid}").exists():
+                return None
+            fail(f"无法确定工具进程 {pid} 的工作目录；请先退出该进程。")
+        except PermissionError:
+            fail(f"无法查看工具进程 {pid} 的工作目录；请先退出该进程。")
+    return path.resolve()
+
+
+def repository(path):
+    return next((p for p in (path, *path.parents) if (p / ".git").exists()), None)
 
 
 def active_users():
@@ -64,7 +82,9 @@ def active_users():
         command = task["command"]
         if not any(name in command for name in (
             "uncover_extract.py", "uncover-extract", "uncover_extract.worker",
-            "uncover_extract.cli", "uncover_extract.urg"
+            "uncover_extract.cli", "uncover_extract.urg", "uncover_extract.rebuild_report",
+            "uncover_extract.export_facts", "check_instances.py", "coverage_query.py",
+            "design_query.py", "analysis_report.py", "native_worker.py"
         )):
             continue
         # ps does not quote arguments with spaces; /proc preserves NUL boundaries.
@@ -82,38 +102,43 @@ def active_users():
             fail(f"无法读取可能相关的进程 {pid}；请先退出该进程。")
         if not tokens:
             continue
+        if "-c" in tokens[:3]:
+            continue
         if "-m" in tokens:
             index = tokens.index("-m")
             module = tokens[index + 1] if index + 1 < len(tokens) else ""
         else:
             index, module = -1, ""
         native = module == "uncover_extract.worker"
-        urg = module == "uncover_extract.urg"
-        frontend = module == "uncover_extract.cli" or any(
-            Path(token).name in ("uncover_extract.py", "uncover-extract")
-            for token in tokens[:3]
-        )
-        if not native and not frontend and not urg:
+        script_names = {"uncover_extract.py", "uncover-extract", "check_instances.py",
+                        "coverage_query.py", "design_query.py", "analysis_report.py", "native_worker.py"}
+        script_index = next((i for i, token in enumerate(tokens[:4]) if Path(token).name in script_names), None)
+        script = Path(tokens[script_index]).name if script_index is not None else ""
+        analysis = script in {"coverage_query.py", "design_query.py", "analysis_report.py"}
+        frontend = module == "uncover_extract.cli" or script in {"uncover_extract.py", "uncover-extract"}
+        if not native and not frontend and script_index is None and module not in {
+            "uncover_extract.urg", "uncover_extract.rebuild_report", "uncover_extract.export_facts"
+        }:
             continue
         task["frontend"] = frontend
-        paths = tokens[index + 2:index + 4] if native else [
-            option(tokens, "--out"), option(tokens, "--result" if urg else "--work-dir")
-        ]
+        paths = [option(tokens, name) for name in ("--out", "--result", "--work-dir", "--draft")]
+        if native:
+            paths += tokens[index + 2:index + 4]
+        if script == "native_worker.py":
+            paths += tokens[script_index + 1:script_index + 3]
+        # Match implicit destinations as well as explicitly supplied --out paths.
+        if analysis or (frontend and option(tokens, "--out") is None):
+            cwd = task_path(".", pid)
+            if cwd is not None:
+                result_value = option(tokens, "--result") if analysis else None
+                result_path = task_path(result_value, pid) if result_value else None
+                project = (repository(result_path) if result_path is not None else None) or repository(cwd) or cwd
+                paths.append(str(project / "out" / ("analyse_result" if analysis else "extrace_result")))
         for value in paths:
             if value is None:
                 continue
-            path = Path(value)
-            if not path.is_absolute():
-                try:
-                    path = Path(os.readlink(f"/proc/{pid}/cwd")) / path
-                except FileNotFoundError:
-                    # The task may have exited since the ps snapshot.
-                    if not Path(f"/proc/{pid}").exists():
-                        continue
-                    fail(f"无法确定提取进程 {pid} 的工作目录；请先退出该进程。")
-                except PermissionError:
-                    fail(f"无法查看提取进程 {pid} 的工作目录；请先退出该进程。")
-            if inside(path.resolve()):
+            path = task_path(value, pid)
+            if path is not None and inside(path):
                 selected.add(pid)
                 break
     while True:
@@ -177,7 +202,7 @@ def remaining_tasks(tasks):
 
 
 def stop_tasks(tasks):
-    print("正在终止使用 results/ 的提取任务及其子进程……", flush=True)
+    print("正在终止使用 out/ 的工具任务及其子进程……", flush=True)
     # Stop workers first; resume paused frontends so they can reap their children.
     for task in tasks:
         if not task["frontend"]:
@@ -199,8 +224,8 @@ def stop_tasks(tasks):
         wait_exited(remaining, 3)
     remaining = remaining_tasks(remaining)
     if remaining:
-        fail("进程仍未退出，未删除 results/：" + ", ".join(str(task["pid"]) for task in remaining))
-    print("相关提取进程已退出。", flush=True)
+        fail("进程仍未退出，未删除 out/：" + ", ".join(str(task["pid"]) for task in remaining))
+    print("相关工具进程已退出。", flush=True)
 
 
 try:
@@ -211,7 +236,7 @@ try:
     active = active_users()
     if active:
         for task in active:
-            print(f"{'将终止' if args.dry_run else '发现'}提取进程：PID {task['pid']} [{task['status']}] {task['command']}", flush=True)
+            print(f"{'将终止' if args.dry_run else '发现'}工具进程：PID {task['pid']} [{task['status']}] {task['command']}", flush=True)
         if not args.dry_run:
             stop_tasks(active)
     if not target.exists():
@@ -233,7 +258,7 @@ try:
         print("预览完成，未终止进程、未删除任何内容。")
     else:
         shutil.rmtree(target)
-        print("已删除 results/ 及其全部内容；下次提取会自动创建输出目录。")
+        print("已删除 out/ 及其全部内容；下次提取或分析会自动创建输出目录。")
 except (OSError, subprocess.SubprocessError) as exc:
     fail(str(exc))
 PY

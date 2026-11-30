@@ -177,12 +177,12 @@ def identity(point):
 
 def analysis_dir(point):
     root = Path(point["project_root"]) if point.get("project_root") else project_root(point["result"])
-    return root / ("result_analyse_" + point["uc_id"])
+    return root / "out" / "analyse_result" / ("result_analyse_" + point["uc_id"])
 
 
 def check_result_scope(manifest, point):
     require(Path(manifest["result"]).resolve() == Path(point["result"]).resolve(),
-            f"根目录中的 {point['uc_id']} 分析属于另一份覆盖结果：{manifest['result']}；"
+            f"{point['uc_id']} 分析属于另一份覆盖结果：{manifest['result']}；"
             f"当前请求为 {point['result']}。请先另行保存旧分析目录，禁止混入同名编号。")
 
 
@@ -224,11 +224,12 @@ def record_query(point, operation, data, status="success"):
 
 def begin(point, new_run=False):
     directory = analysis_dir(point)
-    legacy = Path(point["result"]) / directory.name
-    require(not legacy.exists() or legacy == directory,
-            f"发现旧位置分析目录 {legacy}；请先将其迁移到 {directory}，避免重复或丢失历史运行")
+    root = project_root(point["result"]) if not point.get("project_root") else Path(point["project_root"])
+    for legacy in (root / directory.name, Path(point["result"]) / directory.name):
+        require(not legacy.exists() or legacy == directory,
+                f"发现旧位置分析目录 {legacy}；请先将其迁移到 {directory} 并更新路径引用，避免重复或丢失历史运行")
     require(not directory.is_symlink(), "分析目录不能是符号链接")
-    directory.mkdir(exist_ok=True)
+    directory.mkdir(parents=True, exist_ok=True)
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         previous = directory / "manifest.json"
@@ -248,7 +249,7 @@ def begin(point, new_run=False):
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         manifest = {"schema_version": "1.0", "tool": "coverage-point-analyzer", "tool_version": VERSION,
             "python": sys.version, "uc_id": point["uc_id"], "result": point["result"], "run_id": run_id,
-            "project_root": str(directory.parent), "output_directory": str(directory),
+            "project_root": str(root), "output_directory": str(directory),
             "identity": identity(point), "selected_tests": point["target"]["selected_tests"],
             "original_report": point["report"], "configuration": point["target"]["configuration"],
             "created_utc": utc(), "status": "in_progress", "design_backend": None, "evidence_count": 0,
