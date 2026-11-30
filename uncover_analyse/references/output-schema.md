@@ -53,7 +53,7 @@
 
 示例中的编号和 E 编号必须替换为实际查询值，不复制为事实。`kind` 只有 `exact`、`necessary`、`candidate`。结论等级只有“原因已确认”“已定位缺失条件”“候选原因”“无法可靠分析”。`status` 为 `complete`（本次分析按有依据的边界结束）、`partial`（预算/缺证据导致未完成）、`failed`（已定位但查询失败）。complete 不等于根因确认。
 
-`原因已确认` 额外要求 `proof_scope` 和 `assumptions`，以及已核验设计证据。`design_match` 来自查询记录，不允许在草稿手动提升。关键冲突时只能候选或无法可靠分析。报告校验能防止身份和证据引用错误，不能替代 Codex 对必要性、同时发生、控制流和时序可达性的判断。
+`design_match` 为 `unconfirmed` 时，可按证据发布“已定位缺失条件”“候选原因”或“无法可靠分析”，并说明适用假设和未确认项。`原因已确认` 额外要求 `proof_scope` 和 `assumptions`，以及已核验设计证据。`design_match` 来自查询记录，不允许在草稿手动提升。关键冲突时只能候选或无法可靠分析。报告校验能防止身份和证据引用错误，不能替代 Codex 对必要性、同时发生、控制流和时序可达性的判断。
 
 ```bash
 python3 <skill>/scripts/analysis_report.py --result <结果> --uc UC-000123 \

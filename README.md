@@ -169,13 +169,13 @@ skill 统一处理四类指标，由当前 Codex 选择分析方向、查询依�
 
 Branch、Condition 使用原生 term 顺序和值解释目标，不根据 bin 名称猜测完整语义。同一物理行上的多个覆盖点、同一模块的多个实例分别核对。
 
-KDB 与 pyslang 都需要检查实例、参数、信号范围、源码和编译来源。同名对象、相同路径或当前源码编译成功，均不足以证明与历史覆盖库匹配；未确认时保留候选结论，有关键冲突时停止历史根因归因。
+KDB 与 pyslang 都需要检查实例、参数、信号范围、源码和编译来源。同名对象、相同路径或当前源码编译成功，均不足以证明与历史覆盖库匹配；未确认时可按证据发布“已定位缺失条件”或“候选原因”，并说明适用假设和未确认项；有关键冲突时停止历史根因归因。
 
 合并覆盖只能说明选定测试集合的计分状态，不能恢复同周期组合、事件先后或每次运行的取值历史。验证环境源码可用于分析驱动能力，实际执行情况仍需运行证据。复杂状态、黑盒、多驱动、动态索引和预算耗尽等情况会明确保留未解决边界。
 
 默认通过原生覆盖事实、静态设计和可选环境源码分析，波形或重跑仿真作为后续验证建议。skill 不自动修改 RTL、激励、排除配置或原报告勾选状态。
 
-详细资料：[指标语义](uncover_analyse/references/metrics.md) · [设计后端与查询命令](uncover_analyse/references/design-backends.md) · [分析输出格式](uncover_analyse/references/output-schema.md) · [可行性与验证记录](uncover_analyse/references/validation.md)。
+详细资料：[指标语义](uncover_analyse/references/metrics.md) · [设计后端与查询命令](uncover_analyse/references/design-backends.md) · [分析输出格式](uncover_analyse/references/output-schema.md)。
 
 ## 给旧报告补编号或调整分页
 
@@ -254,5 +254,3 @@ python3 scripts/check_missing_identity.py \
 ## 旧版功能迁移
 
 0.3.0 起聚焦逐实例事实和未覆盖点报告，移除了实例间差异分析。`differences.*`、`difference_patterns.jsonl.gz`、`module_summary.json` 不再生成；旧的模式/比较参数，以及导出的 `--kind differences`、`--kind common-uncovered` 不再支持。历史结果可保留，新增分析使用当前报告和 `uncover_analyse/`。
-
-单点分析的设计目标与范围见[实施计划](plan.md)。

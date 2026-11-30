@@ -44,7 +44,7 @@ python3 <skill>/scripts/design_query.py trace --result <结果> --uc UC-000123 \
 ## 对应状态
 
 - `verified`：已有历史构建来源记录将选定 VDB、当前设计身份、目标源码和编译配置绑定，所有核验通过。
-- `unconfirmed`：对象与源码未见冲突，但缺少历史编译证据。只能给附假设的候选分析。
+- `unconfirmed`：对象与源码未见冲突，但缺少历史编译证据。可按证据发布“已定位缺失条件”或“候选原因”，并说明适用假设和未确认项；证据不足时输出“无法可靠分析”。
 - `conflict`：模块、目标位、源码指纹或插桩范围等存在冲突。保留冲突，停止历史归因。
 
 `design_query.py` 每次返回 correspondence，默认不会因为编译成功给 verified。`--build-record <path>` 可读取**已有构建系统产生的历史来源记录**：

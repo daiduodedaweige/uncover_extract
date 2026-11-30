@@ -54,7 +54,7 @@ def check_conclusion(point, analysis, match, evidence):
             "结论须包含规范 level 与非空 text")
     require(analysis.get("design_match", match) == match, "分析设计对应状态与查询证据不一致")
     if conclusion["level"] == "原因已确认":
-        require(match == "verified", "只有经过构建证据验证的设计可确认历史根因；当前只能给候选分析")
+        require(match == "verified", "只有经过构建证据验证的设计可确认历史根因；请按现有证据选择其他结论等级")
         require(analysis.get("proof_scope") and analysis.get("assumptions") is not None, "原因确认需明确 proof_scope 和 assumptions")
         require(any(e["operation"] in ("inspect_logic", "trace_dependencies", "check_design_match") and e["status"] == "success" for e in evidence), "缺少设计逻辑证据")
         if point["target"]["metric"] in ("branch", "cond"):
