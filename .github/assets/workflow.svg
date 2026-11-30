@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="264" viewBox="0 0 1280 264" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">从 VDB 到未覆盖报告，再到单点分析</title>
+  <desc id="description">第一步输入 VDB 覆盖库和 RTL 源码；第二步生成 report.md 与 SQLite 数据库，按实例、覆盖类型和源码位置列出 UC 编号；第三步由 Codex 和分析 skill 查询指定编号，生成 analysis.md，说明覆盖条件、原因判断和下一步。</desc>
+  <rect x="0.5" y="0.5" width="1279" height="263" rx="18" fill="#F6F8FB" stroke="#E2E8F0"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif">
+    <rect x="24" y="24" width="364" height="216" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+    <rect x="458" y="24" width="364" height="216" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+    <rect x="892" y="24" width="364" height="216" rx="14" fill="#F0FAF7" stroke="#BFDFD5"/>
+    <circle cx="64" cy="68" r="18" fill="#EDF2F8"/>
+    <circle cx="498" cy="68" r="18" fill="#EAF1FF"/>
+    <circle cx="932" cy="68" r="18" fill="#DAF1E9"/>
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <text x="64" y="73" fill="#60758B">01</text>
+      <text x="498" y="73" fill="#4C73B5">02</text>
+      <text x="932" y="73" fill="#297763">03</text>
+    </g>
+    <g fill="#20344A" font-size="23" font-weight="650">
+      <text x="96" y="77">输入覆盖数据</text>
+      <text x="530" y="77">生成未覆盖报告</text>
+      <text x="964" y="77">分析指定覆盖点</text>
+    </g>
+    <g fill="#263E55" font-size="25" font-weight="600">
+      <text x="48" y="128">VDB + RTL</text>
+      <text x="482" y="128">report.md + SQLite</text>
+      <text x="916" y="128">Codex + 分析 skill</text>
+    </g>
+    <g fill="#6B7E91" font-size="18">
+      <text x="48" y="161">原始覆盖库与本地源码</text>
+      <text x="482" y="161">按实例 · 按类型 · 按源码位置</text>
+      <text x="916" y="161">覆盖条件 · 原因判断 · 下一步</text>
+    </g>
+    <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15">
+      <rect x="48" y="186" width="186" height="29" rx="7" fill="#F0F4F8"/>
+      <text x="61" y="206" fill="#627B91">*.vdb  /  *.sv</text>
+      <rect x="482" y="186" width="140" height="29" rx="7" fill="#EDF3FE"/>
+      <text x="495" y="206" fill="#4D6EAC">UC-000123</text>
+      <rect x="916" y="186" width="145" height="29" rx="7" fill="#DBF0E8"/>
+      <text x="929" y="206" fill="#297763">analysis.md</text>
+    </g>
+    <g stroke="#96A8BA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M405 132H441M434 125L441 132L434 139"/>
+      <path d="M839 132H875M868 125L875 132L868 139"/>
+    </g>
+  </g>
+</svg>

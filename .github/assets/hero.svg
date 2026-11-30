@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="456" viewBox="0 0 1280 456" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">uncover-extract：看清每一个未覆盖点</title>
+  <desc id="description">深蓝色项目横幅。左侧介绍按实例定位、按编号分析、用证据说明；右侧以报告示意展示实例 tb_top.u_core、未覆盖点 UC-000123 以及 analysis.md 分析结果。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1280" y2="456" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1323"/>
+      <stop offset="1" stop-color="#142C40"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="56" y1="220" x2="420" y2="282" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#93C5FD"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#8BA6BE" stroke-opacity="0.08"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1280" height="456" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="456" fill="url(#background)"/>
+    <rect x="580" width="700" height="456" fill="url(#grid)"/>
+    <path d="M1040 0V34H1200V80M1280 374H1228V424H1120V456M574 456V412H614" stroke="#5EEAD4" stroke-opacity="0.14" stroke-width="2"/>
+    <circle cx="1200" cy="80" r="4" fill="#5EEAD4" fill-opacity="0.4"/>
+    <circle cx="614" cy="412" r="4" fill="#5EEAD4" fill-opacity="0.4"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif">
+      <rect x="56" y="46" width="36" height="36" rx="10" fill="#5EEAD4" fill-opacity="0.12" stroke="#5EEAD4" stroke-opacity="0.36"/>
+      <path d="M64 65H70V57H77V71H84V63" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="106" y="73" fill="#F1F5F9" font-size="28" font-weight="650" letter-spacing="-0.7">uncover-extract</text>
+      <text x="56" y="137" fill="#8BA6BE" font-size="13" font-weight="600" letter-spacing="2.2">VDB COVERAGE · INSTANCE BY INSTANCE</text>
+      <text x="53" y="211" fill="#F1F5F9" font-size="52" font-weight="700" letter-spacing="1">看清每一个</text>
+      <text x="53" y="277" fill="url(#accent)" font-size="52" font-weight="700" letter-spacing="1">未覆盖点</text>
+      <text x="56" y="324" fill="#B6C7D9" font-size="21">按实例定位 · 按编号分析 · 用证据说明</text>
+      <g fill="#142D3C" stroke="#2B4B59">
+        <rect x="56" y="365" width="70" height="32" rx="16"/>
+        <rect x="136" y="365" width="88" height="32" rx="16"/>
+        <rect x="234" y="365" width="90" height="32" rx="16"/>
+        <rect x="334" y="365" width="112" height="32" rx="16"/>
+      </g>
+      <g fill="#BDECE6" font-size="15" font-weight="500" text-anchor="middle">
+        <text x="91" y="386">Line</text>
+        <text x="180" y="386">Toggle</text>
+        <text x="279" y="386">Branch</text>
+        <text x="390" y="386">Condition</text>
+      </g>
+      <rect x="628" y="54" width="592" height="292" rx="16" fill="#0D192B" stroke="#304558"/>
+      <path d="M628 108H1220" stroke="#273A4D"/>
+      <path d="M653 72H665L671 78V91H653V72Z" stroke="#88A4BC" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M665 72V78H671M657 82H666M657 86H663" stroke="#88A4BC" stroke-width="1.5"/>
+      <text x="686" y="88" fill="#D9E5F0" font-size="18" font-weight="500">report.md</text>
+      <text x="1194" y="87" fill="#839BB2" font-size="14" text-anchor="end">报告示意</text>
+      <path d="M665 145V182H687" stroke="#476078" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="665" cy="137" r="4" fill="#8BA6BE"/>
+      <circle cx="692" cy="182" r="4" fill="#5EEAD4"/>
+      <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="18">
+        <text x="682" y="144" fill="#A7BBD0">tb_top</text>
+        <text x="705" y="188" fill="#E0F2F1">u_core</text>
+      </g>
+      <g font-size="14" text-anchor="middle">
+        <rect x="658" y="207" width="72" height="27" rx="7" fill="#1A293C"/>
+        <text x="694" y="225" fill="#8BA6BE">Line</text>
+        <rect x="738" y="207" width="88" height="27" rx="7" fill="#153D3D" stroke="#2F6E67"/>
+        <text x="782" y="225" fill="#86EFDC">Toggle</text>
+        <rect x="834" y="207" width="86" height="27" rx="7" fill="#1A293C"/>
+        <text x="877" y="225" fill="#8BA6BE">Branch</text>
+        <rect x="928" y="207" width="108" height="27" rx="7" fill="#1A293C"/>
+        <text x="982" y="225" fill="#8BA6BE">Condition</text>
+      </g>
+      <rect x="650" y="251" width="548" height="79" rx="10" fill="#132B39" stroke="#2E5C62"/>
+      <rect x="668" y="269" width="14" height="14" rx="3" stroke="#5EEAD4" stroke-width="1.5"/>
+      <text x="695" y="282" fill="#71E6D2" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600">UC-000123</text>
+      <text x="1178" y="281" fill="#8BA6BE" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="15" text-anchor="end">core.sv : 42</text>
+      <text x="695" y="311" fill="#E4F0F4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21">data[0]   0 → 1</text>
+      <path d="M772 346V385H824" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+      <path d="M818 379L824 385L818 391" stroke="#5EEAD4" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="840" y="359" width="360" height="69" rx="12" fill="#17363F" stroke="#39646B"/>
+      <path d="M860 375H871L876 380V391H860V375Z" stroke="#80D8CC" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="888" y="390" fill="#BCF0E8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17">analysis.md</text>
+      <text x="860" y="413" fill="#9EC4C8" font-size="15">覆盖条件 · 原因判断 · 下一步</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="455" rx="23.5" stroke="#294153"/>
+</svg>

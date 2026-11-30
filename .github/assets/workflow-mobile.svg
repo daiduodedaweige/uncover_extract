@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="568" viewBox="0 0 640 568" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">从 VDB 到未覆盖报告，再到单点分析</title>
+  <desc id="description">手机端竖排流程图：输入 VDB 和 RTL，生成按实例、覆盖类型和源码位置组织的 report.md 与 SQLite 数据库，再通过 Codex 和分析 skill 生成 analysis.md。</desc>
+  <rect x="0.5" y="0.5" width="639" height="567" rx="18" fill="#F6F8FB" stroke="#E2E8F0"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans CJK SC', sans-serif">
+    <rect x="16" y="16" width="608" height="160" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+    <rect x="16" y="204" width="608" height="160" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+    <rect x="16" y="392" width="608" height="160" rx="14" fill="#F0FAF7" stroke="#BFDFD5"/>
+    <circle cx="55" cy="53" r="17" fill="#EDF2F8"/>
+    <circle cx="55" cy="241" r="17" fill="#EAF1FF"/>
+    <circle cx="55" cy="429" r="17" fill="#DAF1E9"/>
+    <g font-size="14" font-weight="700" text-anchor="middle">
+      <text x="55" y="58" fill="#60758B">01</text>
+      <text x="55" y="246" fill="#4C73B5">02</text>
+      <text x="55" y="434" fill="#297763">03</text>
+    </g>
+    <g fill="#20344A" font-size="27" font-weight="650">
+      <text x="85" y="63">输入覆盖数据</text>
+      <text x="85" y="251">生成未覆盖报告</text>
+      <text x="85" y="439">分析指定覆盖点</text>
+    </g>
+    <g fill="#263E55" font-size="27" font-weight="600">
+      <text x="40" y="109">VDB + RTL</text>
+      <text x="40" y="297">report.md + SQLite</text>
+      <text x="40" y="485">Codex + 分析 skill</text>
+    </g>
+    <g fill="#6B7E91" font-size="22">
+      <text x="40" y="145">原始覆盖库与本地源码</text>
+      <text x="40" y="333">按实例 · 按类型 · 按源码位置</text>
+      <text x="40" y="521">覆盖条件 · 原因判断 · 下一步</text>
+    </g>
+    <g stroke="#96A8BA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M320 182V198M314 192L320 198L326 192"/>
+      <path d="M320 370V386M314 380L320 386L326 380"/>
+    </g>
+  </g>
+</svg>
